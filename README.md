@@ -39,6 +39,8 @@ We attempt multiple pathways:
 3. The `node_modules/electron/package.json` file is sometimes present.
 4. A lookup table of [hashes from various electron releases](https://github.com/captn3m0/electron-fingerprints/) is used to guess the version. In case of multiple matches, it returns a range of versions.
 
+It also reports, per list in `src/blocklists.json`, how many blocked certificate SPKI hashes are compiled into the binary: `emudhra-g3` reads 8/8 on an Electron carrying the [eMudhra fix](https://github.com/electron/electron/security/advisories/GHSA-jr5w-w6x2-84p9), 0/8 before it.
+
 Note that this can be run against untrusted binaries as it does not _try to run the application_. It has been tested against various file formats: zip/dmg/exe/AppImage/tar.gz etc. It extracts limited files using 7-zip to a temporary directory at runtime if needed.
 
 ## Known Issues

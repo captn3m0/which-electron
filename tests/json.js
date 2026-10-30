@@ -52,6 +52,7 @@ test("--json: emits a parseable object with the expected fields", () => {
     assert.strictEqual(r.signals.length, 1);
     assert.strictEqual(r.signals[0].method, "rg");
     assert.strictEqual(r.signals[0].version, "v8.7.6");
+    assert.deepStrictEqual(r.blocklists["emudhra-g3"], { found: 0, of: 8 });
   } finally {
     cleanup(dir);
   }

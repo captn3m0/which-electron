@@ -3,6 +3,7 @@ const finder = require("./finder");
 const archive = require("./archive");
 const fp = require("./fingerprint");
 const rg = require("./rg");
+const blocklist = require("./blocklist");
 const V = require("./version");
 
 const isUrl = require("is-valid-http-url");
@@ -78,6 +79,7 @@ async function whichElectron(filename) {
     else await extractAll(filename, TMPDIR);
     const rgHit = rg.findElectronVersion(TMPDIR);
     if (rgHit) addSignal("rg", rgHit);
+    result.blocklists = blocklist.scan(TMPDIR);
 
     // Sibling signals: cheap and may corroborate.
     await Promise.all([
@@ -135,6 +137,9 @@ function printText(r) {
     else if (s.method === "package_json") log(`Found version in package.json file: ${s.version.replace(/^v/, "")}`);
     else if (s.method === "asar") log(`Version Constraint (Unsupported): ${s.constraint}`);
     if (s.version) log(`${s.version} is currently ${s.supported ? "" : "not "}supported`);
+  }
+  for (const [name, b] of Object.entries(r.blocklists || {})) {
+    log(`Blocklist ${name}: ${b.found}/${b.of} SPKI hashes compiled in`);
   }
 }
 
