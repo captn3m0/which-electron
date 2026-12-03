@@ -37,7 +37,7 @@
     "nodejs-file-downloader": "^4.7.1",
     "rimraf": "^3.0.2",
     "semver": "^7.3.5",
-    "which": "^2.0.2"
+    "which": "^7.0.0"
   },
   "devDependencies": {
     "kuta": "*"
