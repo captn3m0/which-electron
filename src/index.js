@@ -7,7 +7,6 @@ const blocklist = require("./blocklist");
 const V = require("./version");
 
 const isUrl = require("is-valid-http-url");
-const cleanup = require("rimraf");
 const Downloader = require("nodejs-file-downloader");
 
 const path = require("path");
@@ -125,7 +124,7 @@ async function whichElectron(filename) {
       printText(result);
     }
   } finally {
-    cleanup.sync(TMPDIR);
+    fs.rmSync(TMPDIR, { recursive: true, force: true });
   }
 }
 
