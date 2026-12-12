@@ -1,6 +1,6 @@
 const DB = require("electron-fingerprints");
 const fs = require("fs");
-const hasha = require("hasha");
+const crypto = require("crypto");
 const allVersions = require("./versions")["all"];
 
 function checksumFile(algorithm, path) {
@@ -49,7 +49,7 @@ module.exports = {
     let list = fs.readdirSync(dir);
     return list.map((f) => {
       let fn = `${dir}/${f}`;
-      return hasha.fromFileSync(fn, { algorithm: "sha1" });
+      return crypto.createHash("sha1").update(fs.readFileSync(fn)).digest("hex");
     });
   },
 };
