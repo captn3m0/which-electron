@@ -1,4 +1,4 @@
-const test = require("kuta").test;
+const test = require("node:test").test;
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const os = require("os");

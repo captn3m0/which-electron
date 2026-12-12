@@ -7,7 +7,7 @@
     "which-electron": "src/index.js"
   },
   "scripts": {
-    "test": "kuta tests/*.js",
+    "test": "node --test tests/*.js",
     "release": "npm update && php _scripts/gen_versions.php && git add src/versions.json package-lock.json && git commit -m 'new release' && npm version patch"
   },
   "repository": {
@@ -37,8 +37,5 @@
     "nodejs-file-downloader": "^4.7.1",
     "semver": "^7.3.5",
     "which": "^2.0.2"
-  },
-  "devDependencies": {
-    "kuta": "*"
   }
 }

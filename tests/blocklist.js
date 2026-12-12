@@ -1,4 +1,4 @@
-const test = require("kuta").test;
+const test = require("node:test").test;
 const blocklist = require("../src/blocklist");
 const fs = require("fs");
 const os = require("os");

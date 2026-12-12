@@ -1,4 +1,4 @@
-const test = require('kuta').test;
+const test = require("node:test").test;
 const os = require('../src/os')
 const assert = require('assert')
 const _ = require('./utils')

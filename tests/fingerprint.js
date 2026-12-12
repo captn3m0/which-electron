@@ -1,4 +1,4 @@
-const test = require("kuta").test;
+const test = require("node:test").test;
 const fp = require("../src/fingerprint");
 const assert = require("assert");
 
