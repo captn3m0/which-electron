@@ -4,7 +4,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const assert = require("assert");
-const sevenBin = require("7zip-bin").path7za;
+const sevenBin = require("../src/archive").bundled7za();
 
 const CLI = path.join(__dirname, "..", "src", "index.js");
 
